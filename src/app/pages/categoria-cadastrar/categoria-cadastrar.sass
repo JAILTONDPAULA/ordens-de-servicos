@@ -1,0 +1,181 @@
+.container-page
+	max-width: 1200px
+	margin: 0 auto
+	padding: 1rem 0
+
+	@media screen and ( max-width: 1200px )
+		padding: 1rem
+
+	@media screen and ( max-width: 768px )
+		padding: 0.5rem
+
+
+
+	.section-header
+		display: flex
+		align-items: center
+		gap: 1rem
+		margin-bottom: 1rem
+
+		h1
+			font-size: 1.2rem
+			color: var(--primary-900)
+			font-weight: 500
+			position: relative
+
+			&::after
+				content: ''
+				position: absolute
+				bottom: -4px
+				left: 0
+				width: 40px
+				height: 4px
+				background: var(--primary-500)
+				border-radius: 2px
+
+	.actions
+		display: flex
+		gap: 1rem
+
+		a
+			background: var(--primary-500)
+			color: white
+			padding: 4px 1rem
+			border-radius: 4px
+			transition: background 0.2s ease
+			font-size: .9rem
+
+			&:hover
+				background: var(--primary-600)
+
+	form
+		background: white
+		border-radius: 4px
+		padding: 1rem
+		margin-top: 1rem
+		display: grid
+		grid-template-columns: repeat(4, 1fr)
+		gap: 1rem
+
+		@media screen and ( max-width: 768px )
+			grid-template-columns: repeat(1, 1fr)
+
+		.form-group
+			display: flex
+			flex-direction: column
+			gap: 2px
+
+			label
+				display: block
+				font-weight: 500
+				color: var(--primary-900)
+				font-size: .85rem
+				line-height: 1
+
+			input, select
+				width: 100%
+				padding: 0.5rem
+				border: none
+				border-bottom: 1px solid #ccc
+				font-size: 1rem
+				background: rgba(0, 0, 0, 0.03)
+				outline: none
+
+			&:focus-within
+
+				input
+					background: var(--primary-50)
+					border-color: var(--primary-500)
+
+			&.has-error
+				input
+					border-color: var(--red-500)
+					background: var(--red-50)
+
+				label
+					color: var(--red-500)
+		.icone-select
+			display: flex
+			align-items: center
+			gap: 0.5rem
+			cursor: pointer
+			padding: 0.5rem
+			border: 1px solid #ccc
+			border-radius: 4px
+			transition: border-color 0.2s ease
+			background: rgba(0, 0, 0, 0.03)
+			color: var(--primary-900)
+			&.icone-label
+				height: 42px
+				align-self: flex-end
+			&.icone-picker
+				flex-direction: column
+				align-items: flex-start
+				cursor: default
+				grid-column: 1 / -1
+
+				.icone-picker-label
+					font-size: .85rem
+					font-weight: 500
+					color: var(--primary-900)
+					margin-bottom: 0.25rem
+
+				.icone-grid
+					display: flex
+					flex-wrap: wrap
+					gap: 0.5rem
+					width: 100%
+
+					@media screen and ( max-width: 768px )
+						display: grid
+						grid-template-columns: repeat(7, 38px)
+						gap: auto 0.5rem
+
+
+					.icone-option
+						display: flex
+						align-items: center
+						justify-content: center
+						width: 38px
+						height: 38px
+						border: 1px solid #ddd
+						border-radius: 4px
+						cursor: pointer
+						transition: all 0.15s ease
+						background: white
+						color: var(--primary-700)
+						font-size: 1rem
+
+						&:hover
+							background: var(--primary-50)
+							border-color: var(--primary-500)
+							color: var(--primary-500)
+
+						&.ativo
+							background: var(--primary-500)
+							border-color: var(--primary-500)
+							color: white
+
+		.btn.submit
+			display: inline-flex
+			align-items: center
+			gap: 0.5rem
+			height: 42px
+			padding: 0 1rem
+			border: none
+			border-radius: 4px
+			background: var(--primary-500)
+			color: white
+			font-size: .9rem
+			cursor: pointer
+			transition: background 0.2s ease
+			outline: none
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)
+			grid-column: 1
+			width: fit-content
+			&:hover
+				background: var(--primary-600)
+
+			@media screen and ( max-width: 768px )
+				width: 100%
+

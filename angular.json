@@ -2,9 +2,15 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "9db2c88d-d6c6-4d43-9666-2f2411dcba9d"
   },
   "newProjectRoot": "projects",
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "sass"
+    }
+  },
   "projects": {
     "life-app": {
       "projectType": "application",
@@ -25,7 +31,8 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.sass",
+			  "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
             ]
           },
           "configurations": {

@@ -1,0 +1,7 @@
+<div class="toast-container">
+	@for(t of toastService.toasts(); track t.type) {
+	<div class="toast" [ngClass]="t.type">
+		{{ t.message }}
+	</div>
+	}
+</div>

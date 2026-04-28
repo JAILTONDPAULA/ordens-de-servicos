@@ -1,0 +1,87 @@
+<app-navbar-component></app-navbar-component>
+<section class="container-page">
+	<div class="section-header">
+		<h1>Cadastrar Categoria</h1>
+	</div>
+	<section class="actions">
+		<a class="btn" routerLink="/categoria">
+			<i class="fa fa-arrow-left"></i>
+			Voltar
+		</a>
+	</section>
+	<form #form="ngForm" [formGroup]="momentForm" (ngSubmit)="submit()">
+		<div class="form-group" [ngClass]="{'has-error': momentForm.get('nome')?.invalid && (momentForm.get('nome')?.touched || form.submitted)}">
+			<label for="nome">Nome da Categoria</label>
+			<input type="hidden" formControlName="id" name="id" id="id">
+			<input type="text" placeholder="Digite o nome da categoria" formControlName="nome">
+		</div>
+		<div class="form-group" [ngClass]="{'has-error': momentForm.get('categoriaPai')?.invalid && (momentForm.get('categoriaPai')?.touched || form.submitted)}">
+			<label for="categoria_pai">Categoria Pai</label>
+			<select name="categoria_pai" id="categoria_pai" formControlName="categoriaPai">
+				<option value="" selected>principal</option>
+				@for(c of categorias; track c.id) {
+					<option [value]="c.id">{{c.nome}}</option>
+				}
+			</select>
+		</div>
+		<div class="icone-select icone-label">
+			<p>icone selecionado</p>
+			<i class="fa {{categoria.icone}}"></i>
+			<input type="hidden" formControlName="icone">
+		</div>
+		<div class="icone-select icone-picker">
+			<p class="icone-picker-label">Selecione um ícone</p>
+			<div class="icone-grid">
+				<!-- Saúde -->
+				<div class="icone-option" (click)="selectIcone('fa-heartbeat')" title="Saúde"><i class="fas fa-heartbeat"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-hospital-alt')" title="Hospital"><i class="fas fa-hospital-alt"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-pills')" title="Remédios"><i class="fas fa-pills"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-stethoscope')" title="Estetoscópio"><i class="fas fa-stethoscope"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-ambulance')" title="Ambulância"><i class="fas fa-ambulance"></i></div>
+				<!-- Transporte -->
+				<div class="icone-option" (click)="selectIcone('fa-car')" title="Carro"><i class="fas fa-car"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-motorcycle')" title="Moto"><i class="fas fa-motorcycle"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-bus')" title="Ônibus"><i class="fas fa-bus"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-plane')" title="Avião"><i class="fas fa-plane"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-train')" title="Trem"><i class="fas fa-train"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-bicycle')" title="Bicicleta"><i class="fas fa-bicycle"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-truck')" title="Caminhão"><i class="fas fa-truck"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-taxi')" title="Táxi"><i class="fas fa-taxi"></i></div>
+				<!-- Alimentação -->
+				<div class="icone-option" (click)="selectIcone('fa-utensils')" title="Restaurante"><i class="fas fa-utensils"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-coffee')" title="Café"><i class="fas fa-coffee"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-pizza-slice')" title="Pizza"><i class="fas fa-pizza-slice"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-hamburger')" title="Hambúrguer"><i class="fas fa-hamburger"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-apple-alt')" title="Frutas"><i class="fas fa-apple-alt"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-shopping-cart')" title="Supermercado"><i class="fas fa-shopping-cart"></i></div>
+				<!-- Vestuário -->
+				<div class="icone-option" (click)="selectIcone('fa-tshirt')" title="Camiseta"><i class="fas fa-tshirt"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-shoe-prints')" title="Sapatos"><i class="fas fa-shoe-prints"></i></div>
+				<!-- Casa -->
+				<div class="icone-option" (click)="selectIcone('fa-home')" title="Casa"><i class="fas fa-home"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-couch')" title="Móveis"><i class="fas fa-couch"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-tools')" title="Ferramentas"><i class="fas fa-tools"></i></div>
+				<!-- Lazer -->
+				<div class="icone-option" (click)="selectIcone('fa-gamepad')" title="Games"><i class="fas fa-gamepad"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-film')" title="Cinema"><i class="fas fa-film"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-music')" title="Música"><i class="fas fa-music"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-dumbbell')" title="Academia"><i class="fas fa-dumbbell"></i></div>
+				<!-- Finanças -->
+				<div class="icone-option" (click)="selectIcone('fa-money-bill-wave')" title="Dinheiro"><i class="fas fa-money-bill-wave"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-credit-card')" title="Cartão"><i class="fas fa-credit-card"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-piggy-bank')" title="Poupança"><i class="fas fa-piggy-bank"></i></div>
+				<!-- Trabalho -->
+				<div class="icone-option" (click)="selectIcone('fa-briefcase')" title="Trabalho"><i class="fas fa-briefcase"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-laptop')" title="Computador"><i class="fas fa-laptop"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-store-alt')" title="Loja"><i class="fas fa-store-alt"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-graduation-cap')" title="Educação"><i class="fas fa-graduation-cap"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-paw')" title="Pet"><i class="fas fa-paw"></i></div>
+				<div class="icone-option" (click)="selectIcone('fa-suitcase-rolling')" title="Viagem"><i class="fas fa-suitcase-rolling"></i></div>
+			</div>
+		</div>
+		<button type="submit" class="btn submit">
+			<i class="fa fa-check"></i>
+			Cadastrar
+		</button>
+	</form>
+</section>

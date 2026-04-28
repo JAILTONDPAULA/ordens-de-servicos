@@ -1,0 +1,65 @@
+@keyframes rotate
+	0%
+		transform: rotate(0deg)
+	100%
+		transform: rotate(360deg)
+.canvas
+	position: fixed
+	top: 0
+	left: 0
+	width: 100vw
+	height: 100vh
+	overflow: hidden
+	z-index: -1
+
+	.object
+		position: absolute
+		border-radius: 16px
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(0, 0, 0, 0.05)
+		&.o-one
+			width: 100px
+			height: 100px
+			background: var(--primary-100)
+			top: -20px
+			opacity: 0.6
+			left: -20px
+			animation: rotate 8s linear infinite
+
+		&.o-two
+			width: 150px
+			height: 150px
+			background: var(--primary-200)
+			top: 20%
+			opacity: 0.6
+			left: 50%
+			transform: translate(-50%, -50%)
+			animation: rotate 20s linear infinite reverse
+		&.o-three
+			width: 350px
+			height: 350px
+			background: var(--primary-300)
+			bottom: -20%
+			right: -12px
+			opacity: 0.3
+			transform: translate(-50%, -50%)
+			animation: rotate 60s linear infinite
+			@media screen and ( max-width: 768px )
+				width: 200px
+				height: 200px
+				bottom: -5%
+
+		&.o-four
+			width: 200px
+			height: 200px
+			background: #0000
+			border: 1px solid var(--primary-300)
+			bottom: 2%
+			right: 70%
+			opacity: 0.3
+			transform: translate(-50%, -50%)
+			animation: rotate 90s linear infinite reverse
+			@media screen and ( max-width: 768px )
+				width: 120px
+				height: 120px
+				bottom: 30%
+

@@ -1,0 +1,40 @@
+<app-navbar-component></app-navbar-component>
+<section class="container-page">
+	<section class="section-header">
+		<h1>Categorias</h1>
+	</section>
+	<section class="actions">
+		<a class="btn" routerLink="/">
+			<i class="fa fa-arrow-left"></i>
+			Voltar
+		</a>
+		<a class="btn" routerLink="/categoria/cadastrar">
+			<i class="fa fa-plus"></i>
+			Cadastrar
+		</a>
+	</section>
+	<section class="listar">
+		<h2>Categorias Cadastradas</h2>
+		<div class="categorias">
+			@for (categoria of categorias; track $index) {
+			<div class="card">
+				<div class="icone">
+					<i class="fa fas {{ categoria.icone || 'fa-store-alt' }}"></i>
+				</div>
+				<div class="data-info">
+					<h4>{{ categoria.nome }}</h4>
+					<p>{{ categoria?.categoriaPai?.nome || 'principal' }}</p>
+				</div>
+				<div class="card-action">
+					<button type="button" class="edit">
+						<i class="fa fa-edit" routerLink="/categoria/{{ categoria.id }}"></i>
+					</button>
+					<button type="button" class="delete">
+						<i class="fa fa-trash"></i>
+					</button>
+				</div>
+			</div>
+			}
+		</div>
+	</section>
+</section>
